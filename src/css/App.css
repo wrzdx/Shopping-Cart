@@ -23,3 +23,8 @@ body {
   grid-template-rows: auto 1fr auto;
   min-height: 100vh;
 }
+
+.number {
+  font-family:'Times New Roman', Times, serif;
+  font-weight: 600;
+}

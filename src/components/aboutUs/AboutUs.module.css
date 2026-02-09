@@ -1,0 +1,22 @@
+.container {
+  background-image: url("./../../assets/smallBackground.png");
+  background-position: top center;
+  background-size: cover;
+  background-color: black;
+}
+
+.container h1 {
+  text-align: center;
+  margin: 2rem auto 1.25rem;
+  font-size: clamp(1.5rem, 5vw, 4rem);
+  font-weight: 600;
+  color: var(--purple);
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
+}
+
+.container p {
+  text-align: center;
+  font-size: 2.8rem;
+  max-width: 22ch;
+  margin: auto;
+}

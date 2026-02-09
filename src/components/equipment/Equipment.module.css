@@ -1,0 +1,69 @@
+.container {
+  background-image: url("./../../assets/smallBackground.png");
+  background-position: top center;
+  background-size: cover;
+  background-color: black;
+}
+
+.container h1 {
+  text-align: center;
+  margin: 2rem auto 1.25rem;
+  font-size: clamp(1.5rem, 5vw, 4rem);
+  font-weight: 600;
+  color: var(--purple);
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
+}
+
+.items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
+  gap: 2rem;
+  padding: 0 2rem;
+  margin-bottom: 2rem;
+}
+
+.item {
+  border: 4px solid var(--grey);
+  border-radius: 1rem;
+  overflow: hidden;
+  background-color: var(--dark);
+  aspect-ratio: 3/2;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  text-decoration: none;
+  color: var(--grey);
+}
+
+.item:hover {
+  border-color: var(--purple);
+  box-shadow: 0 0 2rem var(--purple);
+}
+
+.item:hover .info {
+  border-color: var(--purple);
+}
+
+.photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.info {
+  transition: border-color 0.25s;
+  border-top: 4px solid var(--grey);
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 1rem;
+}
+
+.name {
+  font-size: 2rem;
+}
+
+.price {
+  color: var(--purple);
+  font-size: 2rem;
+}

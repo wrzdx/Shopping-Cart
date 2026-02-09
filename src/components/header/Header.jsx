@@ -24,7 +24,7 @@ export default function Header() {
           Equipment
         </NavLink>
         <NavLink
-          to="/aboutUs"
+          to="/about-us"
           className={({ isActive }) => (isActive ? "active" : "")}
         >
           About Us

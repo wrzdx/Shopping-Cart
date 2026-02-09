@@ -1,0 +1,62 @@
+.home {
+  position: relative;
+  background-image: url("./../../assets/bigBackground.png");
+  background-position: top center;
+  background-size: cover;
+  background-color: black;
+}
+
+.home svg {
+  max-width: none;
+  max-height: none;
+}
+
+.cite {
+  position: absolute;
+  font-size: clamp(1.5rem, 5vw, 4rem);
+  font-weight: 600;
+  top: 5rem;
+  left: 4rem;
+  width: 10ch;
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
+}
+
+.highlight {
+  color: var(--purple);
+}
+
+.decor {
+  margin-top: -5rem;
+  position: relative;
+  height: 100%;
+}
+
+.badges {
+  margin: 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 16rem;
+}
+
+.badges div {
+  display: grid;
+  grid-template-areas:
+    "badge title"
+    "badge desc";
+  width: 32ch;
+}
+
+.badges h3 {
+  align-self: self-end;
+  color: var(--purple);
+  font-size: 1.8rem;
+}
+
+.badges p {
+  font-size: 1.6rem;
+}
+
+.badges img {
+  grid-area: badge;
+  max-width: none;
+}

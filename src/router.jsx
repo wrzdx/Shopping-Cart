@@ -1,5 +1,5 @@
-import { createBrowserRouter, RouterProvider } from "react-router";
-import App from "./App";
+import { createBrowserRouter, RouterProvider } from "react-router"
+import App from "./App"
 
 const routes = [
   {
@@ -7,10 +7,10 @@ const routes = [
     element: <App />,
     // errorElement: <ErrorPage />,
   },
-];
+]
 
 export default function Router() {
-  const router = createBrowserRouter(routes);
+  const router = createBrowserRouter(routes)
 
-  return <RouterProvider router={router} />;
+  return <RouterProvider router={router} />
 }

@@ -17,6 +17,8 @@ import Preview from "../../assets/preview.svg"
 import Sword from "../../assets/sword.svg"
 import Upm from "../../assets/upm.svg"
 import Core from "../../assets/core.svg"
+import { Link } from "react-router"
+
 
 export default function Home() {
   return (
@@ -45,15 +47,15 @@ export default function Home() {
       <section className={preview}>
         <h1>Equipment</h1>
         <img src={Preview} alt="human" />
-        <div className={sword}>
+        <Link className={sword} to="/equipment/sword">
           <img src={Sword} alt="sword" className={item} />
-        </div>
-        <div className={core}>
+        </Link>
+        <Link className={core} to="/equipment/core">
           <img src={Core} alt="core" className={item} />
-        </div>
-        <div className={upm}>
+        </Link>
+        <Link className={upm} to="/equipment/sheath&gas cylinder">
           <img src={Upm} alt="upm" className={item} />
-        </div>
+        </Link>
       </section>
     </main>
   )

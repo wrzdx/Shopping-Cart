@@ -89,10 +89,15 @@
   filter: drop-shadow(0 0 8px var(--purple));
 }
 
+.sword, .core, .upm {
+  position: absolute;
+  color: var(--grey);
+}
+
 .sword {
   top: 7.5rem;
   left: 12rem;
-  position: absolute;
+  
 }
 
 .sword::after {
@@ -106,7 +111,6 @@
 .upm {
   top: 35rem;
   left: 61.25rem;
-  position: absolute;
 }
 
 .upm::after {
@@ -121,7 +125,6 @@
 }
 
 .core {
-  position: absolute;
   top: 13rem;
   left: 65rem;
 }

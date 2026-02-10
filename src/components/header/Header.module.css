@@ -57,6 +57,7 @@
   padding: 0.125rem;
   cursor: pointer;
   transition: background-color 0.25s;
+  position: relative;
 }
 
 .header button:hover {
@@ -67,6 +68,21 @@
   stroke: white;
   stroke-width: 1.5px;
   fill: none;
-  height: 2.25rem;
-  width: 2.25rem;
+  height: 2.75rem;
+  width: 2.75rem;
+}
+
+.header button span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 20%;
+  right: 0;
+  font-size: 1.1rem;
+  color: var(--grey);
+  background-color: var(--purple);
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
 }

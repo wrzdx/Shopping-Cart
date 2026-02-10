@@ -3,7 +3,7 @@ import {header} from "./Header.module.css"
 import Logo from "./../../assets/logo.png"
 import CartIcon from "./../../assets/cart.svg?react"
 
-export default function Header() {
+export default function Header({cart, isCartOpen, setIsCartOpen}) {
   return (
     <header className={header}>
       <Link to="/" className="logo">
@@ -31,8 +31,9 @@ export default function Header() {
         </NavLink>
       </nav>
 
-      <button type="button">
+      <button type="button" onClick={() => setIsCartOpen(!isCartOpen)}>
         <CartIcon />
+        {cart.length > 0 && <span className="number">{cart.length}</span>}
       </button>
     </header>
   )

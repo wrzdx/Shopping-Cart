@@ -2,9 +2,47 @@ import { useOutletContext, useParams } from "react-router"
 import styles from "./Item.module.css"
 
 export default function Item() {
-  const { items } = useOutletContext()
+  const { items, cart, setCart } = useOutletContext()
   const params = useParams()
   const item = items.find((item) => item.slug === params.item)
+  const itemOnCart = cart.find((itemOnCart) => itemOnCart.id === item?.id)
+
+  const increaseCount = () => {
+    if (itemOnCart) {
+      setCart(
+        cart.map((cartItem) =>
+          cartItem.id == itemOnCart.id
+            ? { ...itemOnCart, quantity: itemOnCart.quantity + 1 }
+            : cartItem,
+        ),
+      )
+    } else {
+      setCart([
+        ...cart,
+        {
+          ...item,
+          quantity: 1,
+        },
+      ])
+    }
+  }
+
+  const decreaseCount = () => {
+    if (itemOnCart) {
+      if (itemOnCart.quantity === 1) {
+        setCart(cart.filter((item) => item.id != itemOnCart.id))
+      } else {
+        setCart(
+          cart.map((cartItem) =>
+            cartItem.id == itemOnCart.id
+              ? { ...itemOnCart, quantity: itemOnCart.quantity - 1 }
+              : cartItem,
+          ),
+        )
+      }
+    }
+  }
+
   if (!item) {
     return (
       <main className={styles.unfound}>
@@ -33,7 +71,18 @@ export default function Item() {
         </p>
         <div className={styles.purchase}>
           <p className={styles.price + " number"}>{item.price}$</p>
-          <button type="button" className={styles.add}>
+          {!!itemOnCart?.quantity && (
+            <div className={styles.count}>
+              <button type="button" onClick={decreaseCount}>
+                -
+              </button>
+              <span className="number">{itemOnCart.quantity}</span>
+              <button type="button" onClick={increaseCount}>
+                +
+              </button>
+            </div>
+          )}
+          <button type="button" className={styles.add} onClick={increaseCount}>
             Add to Cart
           </button>
         </div>

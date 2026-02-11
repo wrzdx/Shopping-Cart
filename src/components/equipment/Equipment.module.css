@@ -8,7 +8,7 @@
 .container h1 {
   text-align: center;
   margin: 2rem auto 1.25rem;
-  font-size: clamp(1.5rem, 5vw, 4rem);
+  font-size: clamp(2rem, 5vw, 4rem);;
   font-weight: 600;
   color: var(--purple);
   text-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
@@ -16,9 +16,9 @@
 
 .items {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(21rem, 1fr));
-  gap: 2rem;
-  padding: 0 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr));
+  gap: clamp(1rem, 4vw, 2rem);
+  padding: 0 clamp(1rem, 4vw, 2rem);
   margin-bottom: 2rem;
 }
 
@@ -60,10 +60,10 @@
 }
 
 .name {
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
 }
 
 .price {
   color: var(--purple);
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
 }

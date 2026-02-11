@@ -10,22 +10,33 @@ import {
   core,
   item,
 } from "./Home.module.css"
-import Decor from "../../assets/decor.svg?react"
+import Decor from "../../assets/decor.svg"
+import DecorSmall from "../../assets/decorSmall.svg"
 import Forge from "../../assets/forge.svg"
 import Gears from "../../assets/gears.svg"
 import Preview from "../../assets/preview.svg"
+import PreviewSmall from "../../assets/previewSmall.svg"
 import Sword from "../../assets/sword.svg"
 import Upm from "../../assets/upm.svg"
 import Core from "../../assets/core.svg"
 import { Link } from "react-router"
-
 
 export default function Home() {
   return (
     <main className={home}>
       <section className="hero">
         <div className={decor}>
-          <Decor />
+          <picture>
+            <source
+              media="(width < 800px)"
+              srcset={DecorSmall}
+            />
+            <source media="(width >= 800px)" srcset={Decor} />
+            <img
+              src={DecorSmall}
+              alt="Decor"
+            />
+          </picture>
         </div>
         <p className={cite}>
           Inspired by humanity’s fight for{" "}
@@ -46,7 +57,17 @@ export default function Home() {
       </section>
       <section className={preview}>
         <h1>Equipment</h1>
-        <img src={Preview} alt="human" />
+        <picture>
+            <source
+              media="(width < 800px)"
+              srcset={PreviewSmall}
+            />
+            <source media="(width >= 800px)" srcset={Preview} />
+            <img
+              src={PreviewSmall}
+              alt="preview"
+            />
+          </picture>
         <Link className={sword} to="/equipment/sword">
           <img src={Sword} alt="sword" className={item} />
         </Link>

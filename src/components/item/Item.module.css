@@ -25,7 +25,7 @@
 
 .container h1 {
   text-align: center;
-  margin: 3rem auto 0;
+  margin: clamp(1.5rem, 5vw, 3rem) auto 0;
 }
 
 .item {
@@ -33,8 +33,8 @@
   grid-template-columns: 1fr 1fr;
   gap: 1rem 2rem;
   grid-template-rows: 1fr auto;
-  margin: 1rem 8rem 2rem;
-  aspect-ratio: 3.2;
+  margin: 1rem auto 2rem;
+  width: min(90vw, 70rem);
 }
 
 .photo {
@@ -44,6 +44,7 @@
   border: 4px solid var(--purple);
   border-radius: 1.25rem;
   box-shadow: 0 0 1.5rem var(--purple);
+  aspect-ratio: 1.6;
 }
 
 .item img {
@@ -53,7 +54,7 @@
 }
 
 .info {
-  font-size: 1.5rem;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
   border: 3px solid var(--grey);
   border-radius: 1.25rem;
   padding: 0.25rem 0.75rem;
@@ -63,16 +64,18 @@
   }
   scrollbar-width: none;
   -ms-overflow-style: none;
+  aspect-ratio: 1.9;
+
 }
 
 .purchase {
   display: flex;
-  gap: 1rem;
+  gap: clamp(0rem, 1vw, 1rem);
   align-items: flex-end;
 }
 
 .price {
-  font-size: 2.8rem;
+  font-size: clamp(1.5rem, 3.75vw, 2.8rem);
   font-weight: 600;
   color: var(--purple);
   margin-left: 0.5ch;
@@ -86,13 +89,14 @@
   border: 3px solid var(--purple);
   border-radius: 1rem;
   color: var(--grey);
-  font-size: 1.8rem;
-  padding-block: 0.25rem;
+  font-size: clamp(1rem, 2.5vw, 1.8rem);
+  padding-block: clamp(0, 0.5vw, 0.25rem);
+  white-space: nowrap;
 }
 
 .add {
   transition: color 0.25s;
-  padding-inline: 1.5rem;
+  padding-inline: clamp(0.25rem, 1.5vw, 1.5rem);
 }
 .add:hover {
   color: var(--purple);
@@ -102,15 +106,24 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding-inline: 0.5rem;
+  gap: clamp(0rem, 1vw, 1rem);
+  padding-inline: clamp(0.25rem, 1vw, 0.5rem);
 }
 
 .count button {
   background-color: transparent;
   border: none;
   color: var(--purple);
-  font-size: 3rem;
+  font-size: clamp(1.5rem, 4.2vw, 3rem);
   line-height: 0.5;
   cursor: pointer;
+}
+
+
+@media screen and (max-width: 700px) {
+  .item {
+    grid-template-columns: auto;
+    grid-template-rows: auto auto auto;
+    align-content: start;
+  }
 }

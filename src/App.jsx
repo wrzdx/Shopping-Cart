@@ -7,20 +7,16 @@ import { items } from "./data"
 import { useState } from "react"
 
 function App() {
-  const [cart, setCart] = useState([
-    {
-      ...items[0],
-      quantity: 1,
-    },
-    {
-      ...items[1],
-      quantity: 1,
-    },
-  ])
+  const [cart, setCart] = useState([])
   const [isCartOpen, setIsCartOpen] = useState(false)
   return (
     <>
-      <Cart cart={cart} setCart={setCart} isCartOpen={isCartOpen} setIsCartOpen={setIsCartOpen} />
+      <Cart
+        cart={cart}
+        setCart={setCart}
+        isCartOpen={isCartOpen}
+        setIsCartOpen={setIsCartOpen}
+      />
       <Header
         cart={cart}
         isCartOpen={isCartOpen}
